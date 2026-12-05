@@ -8301,43 +8301,14 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
             ev.preventDefault();
             ev.stopPropagation();
             openFullProjectPage("tsfp");
-          }
-        },
-        true
-      );
-    }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      removeDuplicateBottomBar();
-      ensureFullProjectPage();
-      bindTriggers();
-    });
-
-    setTimeout(removeDuplicateBottomBar, 300);
-    setTimeout(removeDuplicateBottomBar, 1000);
-  })();
-</script>
-<div id="langSwitcherBar" class="lang-switcher-bar" aria-label="Language Switcher">
-  <div class="lang-switcher-inner">
-    <span id="langBadge" class="lang-badge">اللغة / Language:</span>
-    <div class="lang-buttons" role="group" aria-label="تبديل اللغة">
-      <button type="button" id="btnLangAr" class="lang-btn active" onclick="setSiteLanguage('ar')">
-        العربية
-      </button>
-      <button type="button" id="btnLangEn" class="lang-btn" onclick="setSiteLanguage('en')">
-        English
-      </button>
-    </div>
-  </div>
-</div>
-<div id="shorouqLangBar" dir="rtl" style="position:sticky;top:0;z-index:9999;background:#042f2e;color:#fff;padding:6px 14px;border-bottom:1px solid rgba(255,255,255,.15);font-family:'Cairo','Tajawal',sans-serif;">
+  <div id="shorouqTopLangBar" dir="rtl" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#042f2e;color:#ffffff;padding:7px 16px;border-bottom:1px solid rgba(255,255,255,.18);font-family:'Cairo','Tajawal',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);">
   <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;">
-    <span id="shorouqLangLabel" style="font-weight:600;">اللغة / Language:</span>
+    <span id="shorouqLangTitle" style="font-weight:700;">اللغة / Language:</span>
     <div style="display:inline-flex;gap:6px;">
-      <button type="button" id="langBtnAr" onclick="shorouqSwitchLang('ar')" style="padding:3px 10px;border-radius:6px;border:1px solid #2dd4bf;background:#14b8a6;color:#042f2e;font-weight:700;font-size:12px;cursor:pointer;">
+      <button type="button" id="btnArTop" onclick="translateShorouqSite('ar')" style="padding:3px 12px;border-radius:6px;border:1px solid #2dd4bf;background:#14b8a6;color:#042f2e;font-weight:700;font-size:12px;cursor:pointer;">
         العربية
       </button>
-      <button type="button" id="langBtnEn" onclick="shorouqSwitchLang('en')" style="padding:3px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#e2e8f0;font-weight:700;font-size:12px;cursor:pointer;">
+      <button type="button" id="btnEnTop" onclick="translateShorouqSite('en')" style="padding:3px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#e2e8f0;font-weight:700;font-size:12px;cursor:pointer;">
         English
       </button>
     </div>
@@ -8346,83 +8317,121 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
 
 <script>
   (function () {
-    const shorouqTexts = {
-      ar: {
-        label: "اللغة / Language:",
-        title: "منظمة شروق للتميز | العمل الإنساني والتنمية المجتمعية - ولاية نهر النيل",
-        orgName: "منظمة شروق للتميز",
-        tagline: "إغاثة إنسانية • صحة وتغذية • تنمية مجتمعية مستدامة",
-        about: "عن المنظمة",
-        projects: "البرامج والمشاريع",
-        coverage: "التغطية والأثر",
-        partners: "الشركاء",
-        copyright: "جميع الحقوق محفوظة - لمنظمة شروق للتميز 2026 ©"
-      },
-      en: {
-        label: "Language / اللغة:",
-        title: "Shorouq Organization for Excellence | Humanitarian Action & Community Development - River Nile State",
-        orgName: "Shorouq Organization for Excellence",
-        tagline: "Humanitarian Relief • Health & Nutrition • Sustainable Community Development",
-        about: "About Us",
-        projects: "Programs & Projects",
-        coverage: "Coverage & Impact",
-        partners: "Partners",
-        copyright: "© 2026 Shorouq Organization for Excellence. All rights reserved."
+    function mountTopBar() {
+      const bar = document.getElementById("shorouqTopLangBar");
+      if (!bar || !document.body) return;
+      if (document.body.firstChild !== bar) {
+        document.body.insertBefore(bar, document.body.firstChild);
       }
-    };
-
-    function setById(id, value) {
-      const el = document.getElementById(id);
-      if (el && typeof value === "string") el.textContent = value;
+      document.body.style.paddingTop = bar.offsetHeight + "px";
     }
 
-    window.shorouqSwitchLang = function (lang) {
-      const current = lang === "en" ? "en" : "ar";
-      const t = shorouqTexts[current];
+    const dictionaryPairs = [
+      ["منظمة شروق للتميز", "Shorouq Organization for Excellence"],
+      ["نهر النيل - السودان", "River Nile State - Sudan"],
+      ["ولاية نهر النيل - السودان", "River Nile State - Sudan"],
+      ["ولاية نهر النيل", "River Nile State"],
+      ["إغاثة إنسانية • صحة وتغذية • تنمية مجتمعية مستدامة", "Humanitarian Relief • Health & Nutrition • Sustainable Community Development"],
+      ["عن المنظمة", "About Us"],
+      ["البرامج والمشاريع", "Programs & Projects"],
+      ["التغطية والأثر", "Coverage & Impact"],
+      ["التغطية الجغرافية", "Geographic Coverage"],
+      ["الشركاء والجهات", "Partners & Stakeholders"],
+      ["الشركاء", "Partners"],
+      ["روابط سريعة", "Quick Links"],
+      ["التواصل والإدارة", "Contact & Management"],
+      ["البريد", "Email"],
+      ["منظمة تعمل في المجال الإنساني والتنموي والصحي والزراعي والإغاثي عبر محليات ولاية نهر النيل بالسودان", "An organization operating in humanitarian, development, health, agricultural, and relief sectors across the localities of River Nile State, Sudan"],
+      ["تكامل صحي وإحالة ومتابعة مع المرافق الصحية والمستشفيات في ولاية نهر النيل", "Health integration, referral, and follow-up with health facilities and hospitals in River Nile State"],
+      ["شراكة قاعدية واسعة مع لجان الأحياء والمبادرات المحلية والمتطوعين (حتى 90 متطوعاً في التوسع التغذوي)", "Broad grassroots partnership with neighborhood committees, local initiatives, and volunteers (up to 90 volunteers in nutrition scale-up)"],
+      ["مشروع التدخل التغذوي المتكامل المنقذ للحياة (TSFP)", "Targeted Supplementary Feeding Program (TSFP)"],
+      ["مشروع شير (SHIR)", "SHIR Project"],
+      ["الزراعة المنزلية والبستنة", "Home Gardening & Horticulture"],
+      ["عرض التفاصيل", "View Details"],
+      ["تواصل معنا", "Contact Us"],
+      ["جميع الحقوق محفوظة - لمنظمة شروق للتميز 2026 ©", "© 2026 Shorouq Organization for Excellence. All rights reserved."]
+    ];
 
-      document.documentElement.lang = current;
-      document.documentElement.dir = current === "ar" ? "rtl" : "ltr";
-      document.body.dir = current === "ar" ? "rtl" : "ltr";
-      document.title = t.title;
-      localStorage.setItem("shorouq_lang", current);
+    const originalTextNodes = new WeakMap();
 
-      const btnAr = document.getElementById("langBtnAr");
-      const btnEn = document.getElementById("langBtnEn");
+    function walkAndTranslate(lang) {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.parentElement) continue;
+        if (node.parentElement.closest("#shorouqTopLangBar, script, style")) continue;
+
+        const raw = node.nodeValue;
+        if (!raw || !raw.trim()) continue;
+
+        if (!originalTextNodes.has(node)) {
+          originalTextNodes.set(node, raw);
+        }
+
+        const baseText = originalTextNodes.get(node);
+        if (lang === "ar") {
+          node.nodeValue = baseText;
+        } else {
+          let translated = baseText;
+          for (let i = 0; i < dictionaryPairs.length; i++) {
+            const [arStr, enStr] = dictionaryPairs[i];
+            if (translated.includes(arStr)) {
+              translated = translated.split(arStr).join(enStr);
+            }
+          }
+          node.nodeValue = translated;
+        }
+      }
+    }
+
+    window.translateShorouqSite = function (lang) {
+      const targetLang = lang === "en" ? "en" : "ar";
+      mountTopBar();
+
+      document.documentElement.lang = targetLang;
+      document.documentElement.dir = targetLang === "ar" ? "rtl" : "ltr";
+      document.body.dir = targetLang === "ar" ? "rtl" : "ltr";
+      document.title =
+        targetLang === "ar"
+          ? "منظمة شروق للتميز | العمل الإنساني والتنمية المجتمعية - ولاية نهر النيل"
+          : "Shorouq Organization for Excellence | Humanitarian Action & Community Development - River Nile State";
+
+      localStorage.setItem("shorouq_lang", targetLang);
+
+      const btnAr = document.getElementById("btnArTop");
+      const btnEn = document.getElementById("btnEnTop");
       if (btnAr && btnEn) {
-        if (current === "ar") {
+        if (targetLang === "ar") {
           btnAr.style.background = "#14b8a6";
           btnAr.style.color = "#042f2e";
           btnAr.style.borderColor = "#2dd4bf";
           btnEn.style.background = "transparent";
           btnEn.style.color = "#e2e8f0";
-          btnEn.style.borderColor = "rgba(255,255,255,.3)";
+          btnEn.style.borderColor = "rgba(255,255,255,.35)";
         } else {
           btnEn.style.background = "#14b8a6";
           btnEn.style.color = "#042f2e";
           btnEn.style.borderColor = "#2dd4bf";
           btnAr.style.background = "transparent";
           btnAr.style.color = "#e2e8f0";
-          btnAr.style.borderColor = "rgba(255,255,255,.3)";
+          btnAr.style.borderColor = "rgba(255,255,255,.35)";
         }
       }
 
-      setById("shorouqLangLabel", t.label);
-      setById("orgNameText", t.orgName);
-      setById("orgTaglineText", t.tagline);
-      setById("navAboutText", t.about);
-      setById("navProjectsText", t.projects);
-      setById("navCoverageText", t.coverage);
-      setById("navPartnersText", t.partners);
-      setById("copyrightText", t.copyright);
+      walkAndTranslate(targetLang);
     };
 
-    document.addEventListener("DOMContentLoaded", function () {
-      const saved = localStorage.getItem("shorouq_lang") || "ar";
-      window.shorouqSwitchLang(saved);
-    });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        mountTopBar();
+        translateShorouqSite(localStorage.getItem("shorouq_lang") || "ar");
+      });
+    } else {
+      mountTopBar();
+      translateShorouqSite(localStorage.getItem("shorouq_lang") || "ar");
+    }
   })();
 </script>
-<script>
   (function () {
     document.addEventListener("DOMContentLoaded", function () {
       const cardsAndLinks = document.querySelectorAll("a, button, article, .card, .project-card, [data-project]");
