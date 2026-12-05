@@ -8432,43 +8432,4 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     }
   })();
 </script>
-  (function () {
-    document.addEventListener("DOMContentLoaded", function () {
-      const cardsAndLinks = document.querySelectorAll("a, button, article, .card, .project-card, [data-project]");
-
-      cardsAndLinks.forEach(function (el) {
-        const text = (el.innerText || el.textContent || "").toLowerCase();
-        const dataAttr = (el.getAttribute("data-project") || "").toLowerCase();
-        const combined = text + " " + dataAttr;
-
-        const isShir = combined.includes("شير") || combined.includes("shir") || combined.includes("shre");
-        const isTsfpOrGardening =
-          combined.includes("tsfp") ||
-          combined.includes("تغذوي") ||
-          combined.includes("الزراعة المنزلية") ||
-          combined.includes("البستنة");
-
-        if (!isShir && !isTsfpOrGardening) return;
-
-        const targetUrl = isShir ? "project-shre.html" : "project-tsfp.html";
-
-        if (el.tagName === "A") {
-          el.setAttribute("href", targetUrl);
-          return;
-        }
-
-        const innerLink = el.querySelector("a[href]");
-        if (innerLink) {
-          innerLink.setAttribute("href", targetUrl);
-          return;
-        }
-
-        el.style.cursor = "pointer";
-        el.addEventListener("click", function (e) {
-          if (e.target.closest("a, button, input, select, textarea")) return;
-          window.location.href = targetUrl;
-        });
-      });
-    });
-  })();
-</script>
+ 
