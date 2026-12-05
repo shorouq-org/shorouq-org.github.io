@@ -8640,3 +8640,76 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     }
   })();
 </script>
+<script>
+  (function () {
+    const PROJECT_PAGES = {
+      shir: "project-shre.html",
+      tsfp: "project-tsfp.html"
+    };
+
+    function detectProjectKey(el) {
+      const dataAttr = (
+        el.getAttribute("data-project") ||
+        el.getAttribute("data-target") ||
+        ""
+      ).toLowerCase();
+
+      const href = (el.getAttribute("href") || "").toLowerCase();
+      const text = ((el.innerText || el.textContent || "") + " " + dataAttr + " " + href).toLowerCase();
+
+      if (
+        href.includes("project-tsfp") ||
+        dataAttr.includes("tsfp") ||
+        /\btsfp\b/.test(text) ||
+        text.includes("التغذوي") ||
+        text.includes("تغذية")
+      ) {
+        return "tsfp";
+      }
+
+      if (
+        href.includes("project-shre") ||
+        href.includes("project-shir") ||
+        dataAttr.includes("shir") ||
+        dataAttr.includes("shre") ||
+        /\bshir\b/.test(text) ||
+        /\bshre\b/.test(text) ||
+        text.includes("شير")
+      ) {
+        return "shir";
+      }
+
+      return null;
+    }
+
+    function goToProjectPage(key) {
+      const targetFile = PROJECT_PAGES[key];
+      if (!targetFile) return;
+      window.location.href = targetFile;
+    }
+
+    // إتاحة الدالة لأي استدعاء سابق في الصفحة
+    window.openFullProjectPage = function (key) {
+      const normalizedKey = String(key || "").toLowerCase().includes("tsfp") ? "tsfp" : "shir";
+      goToProjectPage(normalizedKey);
+    };
+
+    document.addEventListener(
+      "click",
+      function (e) {
+        if (e.target && e.target.closest("#shorouqTopLangBar")) return;
+
+        const clickable = e.target && e.target.closest("a, button, .card, .project-card, [data-project], [onclick]");
+        if (!clickable) return;
+
+        const key = detectProjectKey(clickable);
+        if (!key) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        goToProjectPage(key);
+      },
+      true
+    );
+  })();
+</script>
