@@ -8311,3 +8311,16 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     setTimeout(removeDuplicateBottomBar, 1000);
   })();
 </script>
+<div id="langSwitcherBar" class="lang-switcher-bar" aria-label="Language Switcher">
+  <div class="lang-switcher-inner">
+    <span id="langBadge" class="lang-badge">اللغة / Language:</span>
+    <div class="lang-buttons" role="group" aria-label="تبديل اللغة">
+      <button type="button" id="btnLangAr" class="lang-btn active" onclick="setSiteLanguage('ar')">
+        العربية
+      </button>
+      <button type="button" id="btnLangEn" class="lang-btn" onclick="setSiteLanguage('en')">
+        English
+      </button>
+    </div>
+  </div>
+</div>
