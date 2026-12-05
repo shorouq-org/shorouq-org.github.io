@@ -220,14 +220,15 @@
     <!-- عرض الصورة الاحتفالية مع إمكانية التبديل بين صور المنظمة -->
     <div style="background:rgba(15,23,42,.52);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;">
       <div style="position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.22);">
-        <img
-          id="volDayMainImg"
-          src="hero-5.jpg"
-          alt="احتفال منظمة شروق للتميز باليوم العالمي للتطوع 5 ديسمبر"
-          style="width:100%;height:240px;object-fit:cover;display:block;"
-          onerror="this.src='hero-4.jpg'"
+       <img
+  id="volDayMainImg"
+  src="hero-5.jpg"
+  alt="احتفال منظمة شروق للتميز باليوم العالمي للتطوع 5 ديسمبر"
+  data-i18n-alt="hero_img_alt"
+  style="width:100%;height:240px;object-fit:cover;display:block;"
+  onerror="this.src='hero-4.jpg'"
         />
-        <div style="position:absolute;bottom:10px;right:10px;background:rgba(4,47,46,.88);color:#99f6e4;border:1px solid rgba(94,234,212,.45);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;">
+        <div data-i18n="vol_day_badge" style="position:absolute;bottom:10px;right:10px;background:rgba(4,47,46,.88);color:#99f6e4;border:1px solid rgba(94,234,212,.45);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;">
           اليوم العالمي للتطوع — 5 ديسمبر
         </div>
       </div>
