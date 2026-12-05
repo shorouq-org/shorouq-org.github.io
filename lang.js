@@ -8,7 +8,9 @@ const siteTranslations = {
     nav_coverage: "التغطية والأثر",
     nav_partners: "الشركاء",
     nav_home: "الرئيسية",
-    hero_title: "منظمة شروق للتميز"
+    hero_title: "منظمة شروق للتميز",
+    hero_img_alt: "احتفال منظمة شروق للتميز باليوم العالمي للتطوع 5 ديسمبر",
+    vol_day_badge: "اليوم العالمي للتطوع - 5 ديسمبر"
   },
   en: {
     org_name: "Shorouq Organization for Excellence",
@@ -19,7 +21,9 @@ const siteTranslations = {
     nav_coverage: "Coverage & Impact",
     nav_partners: "Partners",
     nav_home: "Home",
-    hero_title: "Shorouq Organization for Excellence"
+    hero_title: "Shorouq Organization for Excellence",
+    hero_img_alt: "Shorouq Organization for Excellence celebration of International Volunteer Day on December 5",
+    vol_day_badge: "International Volunteer Day - Dec 5"
   },
   fr: {
     org_name: "Organisation Shorouq pour l'Excellence",
@@ -30,7 +34,9 @@ const siteTranslations = {
     nav_coverage: "Couverture et impact",
     nav_partners: "Partenaires",
     nav_home: "Accueil",
-    hero_title: "Organisation Shorouq pour l'Excellence"
+    hero_title: "Organisation Shorouq pour l'Excellence",
+    hero_img_alt: "Célébration par l'Organisation Shorouq pour l'Excellence de la Journée internationale des volontaires le 5 décembre",
+    vol_day_badge: "Journée des volontaires - 5 déc."
   }
 };
 
