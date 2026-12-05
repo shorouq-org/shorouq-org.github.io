@@ -183,7 +183,80 @@
       </div>
     </div>
   </header>
+<section id="world-volunteer-day-dec5" dir="rtl" style="background:linear-gradient(135deg,#042f2e 0%,#0f766e 58%,#0f172a 100%);color:#ffffff;border-radius:18px;padding:28px;margin:28px 0;box-shadow:0 14px 34px rgba(15,23,42,.18);border:1px solid rgba(94,234,212,.35);font-family:'Cairo',sans-serif;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;align-items:center;">
+    
+    <!-- النص التهنئي والرسالة -->
+    <div>
+      <span style="display:inline-block;background:rgba(20,184,166,.22);border:1px solid rgba(94,234,212,.55);color:#99f6e4;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:12px;">
+        اليوم العالمي للتطوع • 5 ديسمبر
+      </span>
 
+      <h2 style="margin:0 0 12px;font-size:26px;line-height:1.35;font-weight:800;color:#ffffff;">
+        تحية امتنان لمتطوعي <span style="color:#5eead4;">منظمة شروق للتميز</span> في يوم التطوع العالمي
+      </h2>
+
+      <p style="margin:0 0 18px;font-size:15px;line-height:1.8;color:#e2e8f0;">
+        في الخامس من ديسمبر، نحتفي بجهود المتطوعين والمتطوعات والكوادر المجتمعية الذين يواصلون العطاء الميداني في ولاية نهر النيل لدعم الصحة والتغذية والإغاثة والتنمية المجتمعية المستدامة.
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <span style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:10px;font-size:13px;font-weight:700;">
+          5 ديسمبر • عطاء مستدام
+        </span>
+        <span style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:10px;font-size:13px;font-weight:700;">
+          شراكة مجتمعية وميدانية
+        </span>
+      </div>
+    </div>
+
+    <!-- عرض الصورة الاحتفالية مع إمكانية التبديل بين صور المنظمة -->
+    <div style="background:rgba(15,23,42,.52);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;">
+      <div style="position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.22);">
+        <img
+          id="volDayMainImg"
+          src="hero-5.jpg"
+          alt="احتفال منظمة شروق للتميز باليوم العالمي للتطوع 5 ديسمبر"
+          style="width:100%;height:240px;object-fit:cover;display:block;"
+          onerror="this.src='hero-4.jpg'"
+        />
+        <div style="position:absolute;bottom:10px;right:10px;background:rgba(4,47,46,.88);color:#99f6e4;border:1px solid rgba(94,234,212,.45);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;">
+          اليوم العالمي للتطوع — 5 ديسمبر
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;">
+        <button type="button" onclick="switchVolDayImg('hero-5.jpg')" style="padding:0;border:2px solid #5eead4;border-radius:8px;overflow:hidden;height:54px;cursor:pointer;background:#1e293b;">
+          <img src="hero-5.jpg" alt="صورة التطوع 1" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </button>
+        <button type="button" onclick="switchVolDayImg('hero-4.jpg')" style="padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;height:54px;cursor:pointer;background:#1e293b;">
+          <img src="hero-4.jpg" alt="صورة التطوع 2" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </button>
+        <button type="button" onclick="switchVolDayImg('hero-3.jpg')" style="padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;height:54px;cursor:pointer;background:#1e293b;">
+          <img src="hero-3.jpg" alt="صورة التطوع 3" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </button>
+        <button type="button" onclick="switchVolDayImg('hero-2.jpg')" style="padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;height:54px;cursor:pointer;background:#1e293b;">
+          <img src="hero-2.jpg" alt="صورة التطوع 4" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function switchVolDayImg(src) {
+    const mainImg = document.getElementById("volDayMainImg");
+    if (mainImg) mainImg.src = src;
+
+    const btns = document.querySelectorAll("#world-volunteer-day-dec5 button");
+    btns.forEach((btn) => {
+      const img = btn.querySelector("img");
+      const active = img && img.getAttribute("src") === src;
+      btn.style.borderColor = active ? "#5eead4" : "transparent";
+    });
+  }
+</script>
   <!-- القسم الرئيسي (Hero) -->
   <section id="hero" class="relative overflow-hidden bg-gradient-to-bl from-shorouq-900 via-shorouq-800 to-shorouq-700 text-white hero-pattern">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
