@@ -8324,3 +8324,95 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     </div>
   </div>
 </div>
+<div id="shorouqLangBar" dir="rtl" style="position:sticky;top:0;z-index:9999;background:#042f2e;color:#fff;padding:6px 14px;border-bottom:1px solid rgba(255,255,255,.15);font-family:'Cairo','Tajawal',sans-serif;">
+  <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;">
+    <span id="shorouqLangLabel" style="font-weight:600;">اللغة / Language:</span>
+    <div style="display:inline-flex;gap:6px;">
+      <button type="button" id="langBtnAr" onclick="shorouqSwitchLang('ar')" style="padding:3px 10px;border-radius:6px;border:1px solid #2dd4bf;background:#14b8a6;color:#042f2e;font-weight:700;font-size:12px;cursor:pointer;">
+        العربية
+      </button>
+      <button type="button" id="langBtnEn" onclick="shorouqSwitchLang('en')" style="padding:3px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#e2e8f0;font-weight:700;font-size:12px;cursor:pointer;">
+        English
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const shorouqTexts = {
+      ar: {
+        label: "اللغة / Language:",
+        title: "منظمة شروق للتميز | العمل الإنساني والتنمية المجتمعية - ولاية نهر النيل",
+        orgName: "منظمة شروق للتميز",
+        tagline: "إغاثة إنسانية • صحة وتغذية • تنمية مجتمعية مستدامة",
+        about: "عن المنظمة",
+        projects: "البرامج والمشاريع",
+        coverage: "التغطية والأثر",
+        partners: "الشركاء",
+        copyright: "جميع الحقوق محفوظة - لمنظمة شروق للتميز 2026 ©"
+      },
+      en: {
+        label: "Language / اللغة:",
+        title: "Shorouq Organization for Excellence | Humanitarian Action & Community Development - River Nile State",
+        orgName: "Shorouq Organization for Excellence",
+        tagline: "Humanitarian Relief • Health & Nutrition • Sustainable Community Development",
+        about: "About Us",
+        projects: "Programs & Projects",
+        coverage: "Coverage & Impact",
+        partners: "Partners",
+        copyright: "© 2026 Shorouq Organization for Excellence. All rights reserved."
+      }
+    };
+
+    function setById(id, value) {
+      const el = document.getElementById(id);
+      if (el && typeof value === "string") el.textContent = value;
+    }
+
+    window.shorouqSwitchLang = function (lang) {
+      const current = lang === "en" ? "en" : "ar";
+      const t = shorouqTexts[current];
+
+      document.documentElement.lang = current;
+      document.documentElement.dir = current === "ar" ? "rtl" : "ltr";
+      document.body.dir = current === "ar" ? "rtl" : "ltr";
+      document.title = t.title;
+      localStorage.setItem("shorouq_lang", current);
+
+      const btnAr = document.getElementById("langBtnAr");
+      const btnEn = document.getElementById("langBtnEn");
+      if (btnAr && btnEn) {
+        if (current === "ar") {
+          btnAr.style.background = "#14b8a6";
+          btnAr.style.color = "#042f2e";
+          btnAr.style.borderColor = "#2dd4bf";
+          btnEn.style.background = "transparent";
+          btnEn.style.color = "#e2e8f0";
+          btnEn.style.borderColor = "rgba(255,255,255,.3)";
+        } else {
+          btnEn.style.background = "#14b8a6";
+          btnEn.style.color = "#042f2e";
+          btnEn.style.borderColor = "#2dd4bf";
+          btnAr.style.background = "transparent";
+          btnAr.style.color = "#e2e8f0";
+          btnAr.style.borderColor = "rgba(255,255,255,.3)";
+        }
+      }
+
+      setById("shorouqLangLabel", t.label);
+      setById("orgNameText", t.orgName);
+      setById("orgTaglineText", t.tagline);
+      setById("navAboutText", t.about);
+      setById("navProjectsText", t.projects);
+      setById("navCoverageText", t.coverage);
+      setById("navPartnersText", t.partners);
+      setById("copyrightText", t.copyright);
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const saved = localStorage.getItem("shorouq_lang") || "ar";
+      window.shorouqSwitchLang(saved);
+    });
+  })();
+</script>
