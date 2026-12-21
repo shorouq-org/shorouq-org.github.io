@@ -470,24 +470,67 @@
             <!-- تُنشأ ديناميكياً -->
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="p-5 rounded-2xl bg-white border border-sand-200 shadow-sm">
-              <h4 class="text-sm font-extrabold text-slate-800 mb-3">توزيع كثافة التدخلات حسب المحلية</h4>
-              <div class="h-56">
-                <canvas id="districtsChart"></canvas>
-              </div>
-            </div>
-            <div class="p-5 rounded-2xl bg-white border border-sand-200 shadow-sm">
-              <h4 class="text-sm font-extrabold text-slate-800 mb-3">نسب الأولوية حسب القطاعات الأساسية</h4>
-              <div class="h-56">
-                <canvas id="sectorsChart"></canvas>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+          <section class="shorouq-analytics" dir="rtl" aria-label="توزيع التدخلات والأولويات">
+  <div class="analytics-grid">
+    <div class="analytics-card">
+      <h3>توزيع كثافة التدخلات حسب المحلية</h3>
+      <p class="card-sub">تحديث أكتوبر 2026 — إجمالي الفحص التراكمي 8,754 طفلاً (48.2%)</p>
+      <div id="locality-bars" class="bars-list"></div>
     </div>
-  </section>
+
+    <div class="analytics-card">
+      <h3>نسب الأولوية حسب القطاعات الأساسية</h3>
+      <p class="card-sub">أولويات الاستجابة وفق تقرير TSFP وخطة التوسع</p>
+      <div id="sector-bars" class="bars-list"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.shorouq-analytics { font-family: 'Cairo', sans-serif; margin: 20px 0; }
+.analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.analytics-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; }
+.analytics-card h3 { margin: 0 0 4px; color: #0f172a; font-size: 18px; }
+.card-sub { margin: 0 0 14px; color: #475569; font-size: 13px; }
+.bar-row { margin-bottom: 12px; }
+.bar-meta { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; color: #0f172a; }
+.bar-track { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; }
+.bar-fill { background: #0f766e; height: 100%; border-radius: 999px; }
+</style>
+
+<script>
+const localities = [
+  { name: 'المتمة', pct: 28, note: 'كثافة مرتفعة' },
+  { name: 'شندي', pct: 24, note: 'تحديات وصول قروي' },
+  { name: 'عطبرة', pct: 20, note: 'توسع ومراكز' },
+  { name: 'الدامر', pct: 12, note: 'ربط مستشفيات' },
+  { name: 'أبو حمد', pct: 8, note: 'متابعة ميدانية' },
+  { name: 'بربر', pct: 5, note: 'توسع TSFP' },
+  { name: 'البحيرة', pct: 3, note: 'مناطق نائية' }
+];
+
+const sectors = [
+  { name: 'التغذية التكميلية (TSFP / MUAC)', pct: 45 },
+  { name: 'الصحة والتكامل والإحالة', pct: 25 },
+  { name: 'التوعية والمشورة (IYCF)', pct: 15 },
+  { name: 'المتابعة والإشراف وبناء القدرات', pct: 15 }
+];
+
+function renderBars(targetId, items, showNote = false) {
+  const el = document.getElementById(targetId);
+  el.innerHTML = items.map(item => `
+    <div class="bar-row">
+      <div class="bar-meta">
+        <span>${item.name}${showNote ? ` <small style="color:#64748b">(${item.note})</small>` : ''}</span>
+        <strong>${item.pct}%</strong>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${item.pct}%"></div></div>
+    </div>
+  `).join('');
+}
+renderBars('locality-bars', localities, true);
+renderBars('sector-bars', sectors, false);
+</script>
 
   <!-- قسم الشراكات والجهات الداعمة والمجتمعية -->
   <section id="partners" class="py-16 lg:py-20 bg-sand-50">
