@@ -8788,3 +8788,57 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     );
   })();
 </script>
+<div class="shorouq-ticker" dir="rtl" aria-label="آخر الأخبار">
+  <span class="ticker-badge">مستجدات الميدان</span>
+  <div class="ticker-viewport">
+    <div class="ticker-track">
+      <!-- عدّل نص الخبر هنا في كل تحديث -->
+      <a href="project-tsfp.html">توسيع خدمات التغذية العلاجية والتكميلية (TSFP) وتفعيل نقاط المتابعة الصحية في ولاية نهر النيل.</a>
+    </div>
+  </div>
+  <span class="ticker-date">تحديث: ديسمبر 2026</span>
+</div>
+
+<style>
+.shorouq-ticker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0f766e;
+  color: #ffffff;
+  padding: 8px 14px;
+  font-family: 'Cairo', sans-serif;
+  overflow: hidden;
+}
+.ticker-badge, .ticker-date {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ticker-viewport {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-track {
+  display: inline-block;
+  padding-inline-start: 100%;
+  animation: ticker-rtl 18s linear infinite;
+}
+.shorouq-ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+.ticker-track a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+@keyframes ticker-rtl {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+</style>
