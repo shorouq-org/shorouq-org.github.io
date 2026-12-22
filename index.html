@@ -86,16 +86,7 @@
 </head>
 <body class="bg-sand-50 text-slate-800 antialiased selection:bg-shorouq-500 selection:text-white">
 
-  <!-- شريط الإعلانات العلوي القابل للتعديل من لوحة التحكم -->
-  <div id="announcementBar" class="bg-shorouq-800 text-white text-xs sm:text-sm py-2.5 px-4 border-b border-shorouq-700">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center justify-center px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-slate-900">
-          مستجدات الميدان
-        </span>
-        <span id="announcementText" class="font-medium">
-          توسيع خدمات التغذية العلاجية والتكميلية (TSFP) وتفعيل نقاط المتابعة الصحية في ولاية نهر النيل بدعم وشراكة إنسانية فاعلة.
-        </span>
+ 
       </div>
       <div class="flex items-center gap-3">
         <span id="announcementDate" class="text-shorouq-200 text-xs">تحديث: ديسمبر 2026</span>
@@ -187,7 +178,6 @@
   </header>
 <section id="world-volunteer-day-dec5" dir="rtl" style="background:linear-gradient(135deg,#042f2e 0%,#0f766e 58%,#0f172a 100%);color:#ffffff;border-radius:18px;padding:28px;margin:28px 0;box-shadow:0 14px 34px rgba(15,23,42,.18);border:1px solid rgba(94,234,212,.35);font-family:'Cairo',sans-serif;">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;align-items:center;">
-    
     <!-- النص التهنئي والرسالة -->
     <div>
       <span style="display:inline-block;background:rgba(20,184,166,.22);border:1px solid rgba(94,234,212,.55);color:#99f6e4;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:12px;">
@@ -259,6 +249,17 @@
     });
   }
 </script>
+      </script>
+<div class="shorouq-ticker" dir="rtl" aria-label="آخر الأخبار">
+  <span class="ticker-badge">مستجدات الميدان</span>
+  <div class="ticker-viewport">
+    <div class="ticker-track">
+      <!-- عدّل نص الخبر هنا في كل تحديث -->
+      <a href="project-tsfp.html">توسيع خدمات التغذية العلاجية والتكميلية (TSFP) وتفعيل نقاط المتابعة الصحية في ولاية نهر النيل.</a>
+    </div>
+  </div>
+  <span class="ticker-date">تحديث: ديسمبر 2026</span>
+</div>
   <!-- القسم الرئيسي (Hero) -->
   <section id="hero" class="relative overflow-hidden bg-gradient-to-bl from-shorouq-900 via-shorouq-800 to-shorouq-700 text-white hero-pattern">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
@@ -8787,17 +8788,7 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
       true
     );
   })();
-</script>
-<div class="shorouq-ticker" dir="rtl" aria-label="آخر الأخبار">
-  <span class="ticker-badge">مستجدات الميدان</span>
-  <div class="ticker-viewport">
-    <div class="ticker-track">
-      <!-- عدّل نص الخبر هنا في كل تحديث -->
-      <a href="project-tsfp.html">توسيع خدمات التغذية العلاجية والتكميلية (TSFP) وتفعيل نقاط المتابعة الصحية في ولاية نهر النيل.</a>
-    </div>
-  </div>
-  <span class="ticker-date">تحديث: ديسمبر 2026</span>
-</div>
+
 
 <style>
 .shorouq-ticker {
