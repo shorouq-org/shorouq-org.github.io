@@ -82,12 +82,18 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #115e59;
     }
+    .shorouq-ticker, #announcementBar {
+  position: relative !important;
+  bottom: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  z-index: 10;
+}
   </style>
-</head>
+  </head>
 <body class="bg-sand-50 text-slate-800 antialiased selection:bg-shorouq-500 selection:text-white">
-
- 
-      </div>
+       </div>
       <div class="flex items-center gap-3">
         <span id="announcementDate" class="text-shorouq-200 text-xs">تحديث: ديسمبر 2026</span>
         <button onclick="openCmsModal('announcements')" class="underline text-amber-300 hover:text-amber-200 text-xs font-semibold transition">
