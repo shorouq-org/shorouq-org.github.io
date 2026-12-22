@@ -86,25 +86,34 @@
 </head>
 <body class="bg-sand-50 text-slate-800 antialiased selection:bg-shorouq-500 selection:text-white">
 
-  <!-- شريط الإعلانات العلوي القابل للتعديل من لوحة التحكم -->
-  <div id="announcementBar" class="bg-shorouq-800 text-white text-xs sm:text-sm py-2.5 px-4 border-b border-shorouq-700">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center justify-center px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-slate-900">
-          مستجدات الميدان
-        </span>
+<!-- شريط الإعلانات العلوي القابل للتعديل من لوحة التحكم -->
+<div id="announcementBar" class="bg-shorouq-800 text-white text-xs sm:text-sm py-2.5 px-4 border-b border-shorouq-700">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2 shrink-0">
+      <span class="inline-flex items-center justify-center px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-slate-900">
+        مستجدات الميدان
+      </span>
+    </div>
+
+    <div class="announcement-marquee">
+      <div class="announcement-marquee-track">
         <span id="announcementText" class="font-medium">
           توسيع خدمات التغذية العلاجية والتكميلية (TSFP) وتفعيل نقاط المتابعة الصحية في ولاية نهر النيل بدعم وشراكة إنسانية فاعلة.
         </span>
-      </div>
-      <div class="flex items-center gap-3">
-        <span id="announcementDate" class="text-shorouq-200 text-xs">تحديث: ديسمبر 2026</span>
-        <button onclick="openCmsModal('announcements')" class="underline text-amber-300 hover:text-amber-200 text-xs font-semibold transition">
-          تعديل الإعلان
-        </button>
+        <span aria-hidden="true" class="font-medium">
+          توسيع خدمات التغذية العلاجية والتكميلية (TSFP) وتفعيل نقاط المتابعة الصحية في ولاية نهر النيل بدعم وشراكة إنسانية فاعلة.
+        </span>
       </div>
     </div>
+
+    <div class="flex items-center gap-3 shrink-0">
+      <span id="announcementDate" class="text-shorouq-200 text-xs">تحديث: ديسمبر 2026</span>
+      <button onclick="openCmsModal('announcements')" class="underline text-amber-300 hover:text-amber-200 text-xs font-semibold transition">
+        تعديل الإعلان
+      </button>
+    </div>
   </div>
+</div>
 
   <!-- شريط التنقل الرئيسي -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sand-200 shadow-sm">
@@ -8788,18 +8797,7 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     );
   })();
 </script>
-<div class="shorouq-ticker" dir="rtl" aria-label="آخر الأخبار">
-  <span class="ticker-badge">مستجدات الميدان</span>
-  <div class="ticker-viewport">
-    <div class="ticker-track">
-      <!-- عدّل نص الخبر هنا في كل تحديث -->
-      <a href="project-tsfp.html">توسيع خدمات التغذية العلاجية والتكميلية (TSFP) وتفعيل نقاط المتابعة الصحية في ولاية نهر النيل.</a>
-    </div>
-  </div>
-  <span class="ticker-date">تحديث: ديسمبر 2026</span>
-</div>
-
-<style>
+  
 .shorouq-ticker {
   display: flex;
   align-items: center;
