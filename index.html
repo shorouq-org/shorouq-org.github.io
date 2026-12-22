@@ -440,22 +440,244 @@
     </div>
   </section>
 
-  <!-- قسم البرامج والمشاريع الأساسية -->
-  <section id="programs" class="py-16 lg:py-24 bg-sand-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-shorouq-100 text-shorouq-800 text-xs font-extrabold mb-2">
-            المحاور والتدخلات الميدانية
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            برامج ومشاريع منظمة شروق للتميز
-          </h2>
-          <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
-            استعرض قطاعات العمل الرئيسية أو قم بتصفيتها حسب القطاع، كما يمكنك إضافة أو تعديل أي برنامج مباشرة من لوحة التحكم.
-          </p>
-        </div>
+ <!-- قسم برامج ومشاريع منظمة شروق للتميز -->
+<section id="programs-overview" dir="rtl" class="py-12 px-4 sm:px-6 lg:px-8 bg-slate-50 text-slate-800">
+  <style>
+    #programs-overview .programs-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
 
+    #programs-overview .programs-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 2rem;
+    }
+
+    #programs-overview .programs-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 0.75rem;
+    }
+
+    #programs-overview .programs-lead {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #334155;
+      margin: 0;
+    }
+
+    #programs-overview .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    #programs-overview .sector-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    #programs-overview .sector-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+      border-color: #cbd5e1;
+    }
+
+    #programs-overview .sector-top {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    #programs-overview .sector-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 0.9rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+
+    #programs-overview .sector-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      display: block;
+    }
+
+    #programs-overview .sector-name {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.1rem 0 0;
+    }
+
+    #programs-overview .sector-desc {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #475569;
+      margin: 0;
+    }
+
+    #programs-overview .sector-bar {
+      height: 4px;
+      border-radius: 999px;
+      margin-top: auto;
+      opacity: 0.9;
+    }
+  </style>
+
+  <div class="programs-wrap">
+    <div class="programs-header">
+      <h2 class="programs-title">برامج ومشاريع منظمة شروق للتميز</h2>
+      <p class="programs-lead">
+        نعمل في منظمة شروق للتميز على تنفيذ برامج إنسانية وتنموية تسهم في تحسين حياة المجتمعات وتعزيز قدرتها على الصمود، من خلال المجالات التالية:
+      </p>
+    </div>
+
+    <div class="sectors-grid">
+      <!-- 1. الصحة -->
+      <article class="sector-card">
+        <div class="sector-top">
+          <div class="sector-badge" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 21s-7-4.5-9.5-9.2C.8 8.4 3.1 4.5 7 4.5c2.1 0 3.8 1.1 5 2.7 1.2-1.6 2.9-2.7 5-2.7 3.9 0 6.2 3.9 4.5 7.3C19 16.5 12 21 12 21Z" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M12 8.5v7M8.5 12h7" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="sector-num">01</span>
+            <h3 class="sector-name">الصحة</h3>
+          </div>
+        </div>
+        <p class="sector-desc">تعزيز الرعاية الصحية الأولية والتوعية الصحية.</p>
+        <div class="sector-bar" style="background: linear-gradient(90deg, #0ea5e9, #38bdf8);"></div>
+      </article>
+
+      <!-- 2. التغذية -->
+      <article class="sector-card">
+        <div class="sector-top">
+          <div class="sector-badge" style="background: linear-gradient(135deg, #10b981, #059669);" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M4 12h16a8 8 0 0 1-16 0Z" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M12 4c2.5 0 4.5 1.8 4.5 4H7.5C7.5 5.8 9.5 4 12 4Z" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M8 20h8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="sector-num">02</span>
+            <h3 class="sector-name">التغذية</h3>
+          </div>
+        </div>
+        <p class="sector-desc">مكافحة سوء التغذية وتعزيز الأمن الغذائي.</p>
+        <div class="sector-bar" style="background: linear-gradient(90deg, #10b981, #34d399);"></div>
+      </article>
+
+      <!-- 3. الإغاثة والطوارئ -->
+      <article class="sector-card">
+        <div class="sector-top">
+          <div class="sector-badge" style="background: linear-gradient(135deg, #ef4444, #dc2626);" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3 2.5 20h19L12 3Z" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M12 9.5v5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="12" cy="17.3" r="1.2" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div>
+            <span class="sector-num">03</span>
+            <h3 class="sector-name">الإغاثة والطوارئ</h3>
+          </div>
+        </div>
+        <p class="sector-desc">تقديم المساعدات الإنسانية والاستجابة للأزمات.</p>
+        <div class="sector-bar" style="background: linear-gradient(90deg, #ef4444, #f87171);"></div>
+      </article>
+
+      <!-- 4. الحماية -->
+      <article class="sector-card">
+        <div class="sector-top">
+          <div class="sector-badge" style="background: linear-gradient(135deg, #6366f1, #4f46e5);" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3 4.5 6.3v5.4c0 5 3.2 8.7 7.5 10.3 4.3-1.6 7.5-5.3 7.5-10.3V6.3L12 3Z" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="m9.2 12 1.9 1.9 3.8-4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="sector-num">04</span>
+            <h3 class="sector-name">الحماية</h3>
+          </div>
+        </div>
+        <p class="sector-desc">دعم الفئات الأكثر هشاشة وتعزيز الحماية المجتمعية.</p>
+        <div class="sector-bar" style="background: linear-gradient(90deg, #6366f1, #818cf8);"></div>
+      </article>
+
+      <!-- 5. التعليم -->
+      <article class="sector-card">
+        <div class="sector-top">
+          <div class="sector-badge" style="background: linear-gradient(135deg, #f59e0b, #d97706);" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="m2.5 9 9.5-4.8L21.5 9 12 13.8 2.5 9Z" fill="#ffffff" fill-opacity="0.25" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M6.5 11.2v5.3c0 1.8 2.5 3.2 5.5 3.2s5.5-1.4 5.5-3.2v-5.3" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="sector-num">05</span>
+            <h3 class="sector-name">التعليم</h3>
+          </div>
+        </div>
+        <p class="sector-desc">دعم التعليم وبناء القدرات.</p>
+        <div class="sector-bar" style="background: linear-gradient(90deg, #f59e0b, #fbbf24);"></div>
+      </article>
+
+      <!-- 6. سبل كسب العيش -->
+      <article class="sector-card">
+        <div class="sector-top">
+          <div class="sector-badge" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <rect x="3.5" y="7.5" width="17" height="12" rx="2.3" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="1.8"/>
+              <path d="M8.5 7.5V5.8A1.8 1.8 0 0 1 10.3 4h3.4a1.8 1.8 0 0 1 1.8 1.8v1.7M3.5 12.5h17" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="sector-num">06</span>
+            <h3 class="sector-name">سبل كسب العيش</h3>
+          </div>
+        </div>
+        <p class="sector-desc">التمكين الاقتصادي ودعم المشروعات الصغيرة.</p>
+        <div class="sector-bar" style="background: linear-gradient(90deg, #8b5cf6, #a78bfa);"></div>
+      </article>
+
+      <!-- 7. التنمية المجتمعية -->
+      <article class="sector-card">
+        <div class="sector-top">
+          <div class="sector-badge" style="background: linear-gradient(135deg, #ec4899, #db2777);" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <circle cx="9" cy="9.5" r="2.8" fill="#ffffff" fill-opacity="0.25" stroke="#ffffff" stroke-width="1.8"/>
+              <circle cx="16.2" cy="10.3" r="2.2" stroke="#ffffff" stroke-width="1.7"/>
+              <path d="M3.8 19c.6-2.7 2.8-4.3 5.2-4.3s4.6 1.6 5.2 4.3M14.2 18.6c.4-1.8 1.8-3 3.5-3 1.4 0 2.6.8 3.2 2.1" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="sector-num">07</span>
+            <h3 class="sector-name">التنمية المجتمعية</h3>
+          </div>
+        </div>
+        <p class="sector-desc">تعزيز المشاركة المجتمعية والعمل التطوعي.</p>
+        <div class="sector-bar" style="background: linear-gradient(90deg, #ec4899, #f472b6);"></div>
+      </article>
+    </div>
+  </div>
+</section>
         <button onclick="openCmsModal('programs')" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-shorouq-50 text-shorouq-700 border border-shorouq-200 text-sm font-bold shadow-sm transition">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
