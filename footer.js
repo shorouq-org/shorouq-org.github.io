@@ -1,7 +1,7 @@
 (function () {
   const host = document.getElementById('site-footer') || document.querySelector('footer');
   const html = `
-    <footer dir="rtl" style="width:100%;background:#0b1120;color:#e2e8f0;padding:32px 16px;margin:0;box-sizing:border-box;font-family:'Cairo',sans-serif;">
+    <footer dir="rtl" style="width:100%;max-width:100%;background:#0b1120;color:#e2e8f0;padding:32px 16px;margin:0;margin-top:auto;clear:both;box-sizing:border-box;font-family:'Cairo',sans-serif;">
       <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;">
         <div>
           <h3 style="margin:0 0 8px;color:#fff;font-size:18px;">منظمة شروق للتميز</h3>
